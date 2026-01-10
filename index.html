@@ -14,6 +14,11 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             background: #F5F1E8;
+            background-image: url('confession_background_image.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             min-height: 100vh;
             color: #333;
             position: relative;
@@ -182,27 +187,50 @@
             overflow: hidden;
         }
 
+        .spill-text,
+        .tea-illustration,
+        .tea-spill {
+            display: none;
+        }
+
         .spill-text {
             position: absolute;
-            left: 20px;
-            top: 50px;
-            writing-mode: vertical-rl;
-            text-orientation: mixed;
-            font-size: 2.5rem;
-            font-weight: 700;
+            left: 30px;
+            top: 30px;
+            font-size: 3rem;
+            font-weight: 900;
             color: #000;
-            font-family: 'Brush Script MT', cursive;
+            font-family: 'Brush Script MT', 'Comic Sans MS', cursive;
             z-index: 3;
-            transform: rotate(180deg);
+            line-height: 1.1;
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+
+        .spill-text .line1 {
+            display: block;
+            font-size: 1.2em;
+        }
+
+        .spill-text .line2 {
+            display: block;
+            font-size: 0.6em;
+            margin-left: 10px;
+        }
+
+        .spill-text .line3 {
+            display: block;
+            font-size: 0.6em;
+            margin-left: 20px;
         }
 
         .tea-illustration {
             position: absolute;
-            right: 10%;
-            top: 20px;
-            width: 500px;
+            right: 5%;
+            top: 10px;
+            width: 450px;
             height: 500px;
-            z-index: 1;
+            z-index: 2;
         }
 
         .tea-spill {
@@ -210,23 +238,35 @@
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 60%;
-            background: #8B4513;
-            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            height: 55%;
+            background: #654321;
+            border-radius: 60% 60% 0 0 / 80% 80% 0 0;
             z-index: 1;
-            opacity: 0.7;
+            opacity: 0.85;
         }
 
         .tea-spill::before {
             content: '';
             position: absolute;
-            bottom: -20px;
-            left: 20%;
-            width: 60%;
-            height: 40px;
-            background: #8B4513;
+            bottom: -30px;
+            left: 15%;
+            width: 70%;
+            height: 60px;
+            background: #654321;
             border-radius: 50%;
-            opacity: 0.6;
+            opacity: 0.7;
+        }
+
+        .tea-spill::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 25%;
+            width: 50%;
+            height: 40px;
+            background: #654321;
+            border-radius: 50%;
+            opacity: 0.5;
         }
 
         footer {
@@ -372,15 +412,25 @@
             }
 
             .spill-text {
-                font-size: 1.8rem;
-                left: 10px;
-                top: 30px;
+                font-size: 2rem;
+                left: 15px;
+                top: 20px;
+            }
+
+            .spill-text .line1 {
+                font-size: 1.2em;
+            }
+
+            .spill-text .line2,
+            .spill-text .line3 {
+                font-size: 0.6em;
             }
 
             .tea-illustration {
-                width: 300px;
-                height: 300px;
-                right: 5%;
+                width: 280px;
+                height: 350px;
+                right: 2%;
+                top: 5px;
             }
 
             .tea-section {
@@ -448,28 +498,66 @@
         </div>
 
         <div class="tea-section">
-            <div class="spill-text">SPILL the tea</div>
-            <svg class="tea-illustration" viewBox="0 0 400 400">
-                <!-- Pitcher -->
-                <path d="M320 80 L340 80 L340 200 L320 200 Z" fill="#808080" stroke="#666" stroke-width="2"/>
-                <ellipse cx="330" cy="80" rx="15" ry="5" fill="#808080"/>
-                <path d="M315 85 L315 195 M325 85 L325 195" stroke="#666" stroke-width="1" opacity="0.5"/>
+            <div class="spill-text">
+                <span class="line1">SPILL</span>
+                <span class="line2">the</span>
+                <span class="line3">tea</span>
+            </div>
+            <svg class="tea-illustration" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet">
+                <!-- Gray Teapot Spout (upper right) -->
+                <path d="M280 40 Q300 35 310 50 Q315 60 310 70 L310 120 Q315 130 310 140 L290 140 Q285 130 290 120 L290 70 Q285 60 290 50 Q295 45 280 50 Z" fill="#A0A0A0" stroke="#808080" stroke-width="1.5"/>
+                <ellipse cx="300" cy="50" rx="8" ry="4" fill="#B0B0B0"/>
                 
-                <!-- Pouring tea stream -->
-                <path d="M320 100 Q310 150 280 200" stroke="#8B4513" stroke-width="8" fill="none" stroke-linecap="round"/>
+                <!-- Tea Stream (pouring down) -->
+                <path d="M300 70 Q295 100 285 140 Q280 180 270 220 Q265 250 260 280" 
+                      stroke="#654321" 
+                      stroke-width="12" 
+                      fill="none" 
+                      stroke-linecap="round"
+                      opacity="0.9"/>
+                <path d="M300 70 Q295 100 285 140 Q280 180 270 220 Q265 250 260 280" 
+                      stroke="#8B4513" 
+                      stroke-width="8" 
+                      fill="none" 
+                      stroke-linecap="round"
+                      opacity="0.8"/>
                 
-                <!-- Teacup -->
-                <ellipse cx="200" cy="280" rx="80" ry="20" fill="#1a3a5f"/>
-                <path d="M120 280 Q120 260 140 250 L140 320 Q120 310 120 280" fill="#1a3a5f"/>
-                <ellipse cx="200" cy="250" rx="80" ry="5" fill="#1a3a5f"/>
-                <path d="M120 250 L120 280" stroke="#1a3a5f" stroke-width="2" fill="none"/>
+                <!-- Splashes/Droplets around stream -->
+                <circle cx="290" cy="120" r="3" fill="#654321" opacity="0.6"/>
+                <circle cx="275" cy="180" r="2.5" fill="#654321" opacity="0.6"/>
+                <circle cx="285" cy="200" r="2" fill="#654321" opacity="0.5"/>
+                <ellipse cx="270" cy="240" rx="3" ry="5" fill="#654321" opacity="0.5"/>
+                
+                <!-- Dark Blue Teacup -->
+                <ellipse cx="240" cy="320" rx="75" ry="25" fill="#1a3a5f"/>
+                <path d="M165 320 Q165 300 180 290 L180 350 Q165 340 165 320" fill="#1a3a5f"/>
+                <ellipse cx="240" cy="290" rx="75" ry="8" fill="#1a3a5f"/>
+                <path d="M165 290 L165 320" stroke="#1a3a5f" stroke-width="2" fill="none"/>
+                
+                <!-- Cup Handle -->
+                <path d="M315 300 Q340 295 345 310 Q340 325 315 320 Q310 315 310 310 Q310 305 315 300" 
+                      fill="none" 
+                      stroke="#1a3a5f" 
+                      stroke-width="8" 
+                      stroke-linecap="round"/>
                 
                 <!-- Tea in cup -->
-                <ellipse cx="200" cy="270" rx="75" ry="15" fill="#8B4513" opacity="0.8"/>
+                <ellipse cx="240" cy="305" rx="70" ry="18" fill="#654321" opacity="0.9"/>
                 
-                <!-- Overflowing tea -->
-                <ellipse cx="200" cy="250" rx="90" ry="8" fill="#8B4513" opacity="0.9"/>
-                <path d="M110 250 Q200 240 290 250" stroke="#8B4513" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <!-- Overflowing tea from cup -->
+                <ellipse cx="240" cy="290" rx="85" ry="10" fill="#654321" opacity="0.95"/>
+                <path d="M155 290 Q240 280 325 290" 
+                      stroke="#654321" 
+                      stroke-width="8" 
+                      fill="none" 
+                      stroke-linecap="round"
+                      opacity="0.9"/>
+                
+                <!-- More splashes from overflow -->
+                <circle cx="160" cy="285" r="2.5" fill="#654321" opacity="0.6"/>
+                <circle cx="320" cy="285" r="2" fill="#654321" opacity="0.6"/>
+                <ellipse cx="200" cy="275" rx="4" ry="6" fill="#654321" opacity="0.5"/>
+                <ellipse cx="280" cy="275" rx="3" ry="5" fill="#654321" opacity="0.5"/>
             </svg>
             <div class="tea-spill"></div>
         </div>
@@ -487,6 +575,9 @@
             <div class="modal-title">Success!</div>
             <div class="modal-message">
                 Your confession is submitted successfully.
+            </div>
+            <div class="modal-instagram">
+                Follow @cfu.chughalkhor to read the confessions
             </div>
             <button class="modal-ok-btn" id="modalOkBtn">OK</button>
         </div>
